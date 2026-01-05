@@ -1,0 +1,9 @@
+.home-page {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Blank space after hero - all sections have white/blank background */
+.home-page > section:not(:first-child) {
+  background: #ffffff;
+}

@@ -1,0 +1,137 @@
+.about-preview-section {
+  padding: 200px 0;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-preview-content {
+  max-width: 1200px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-light);
+  margin-bottom: 40px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.section-title-large {
+  font-size: clamp(56px, 8vw, 120px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 80px;
+  letter-spacing: -0.03em;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.highlight-creativity,
+.highlight-compassion {
+  position: relative;
+  display: inline-block;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.values-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+  margin-bottom: 100px;
+  padding: 60px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.value-item {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.value-icon {
+  font-size: 64px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.value-item h3 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  margin-bottom: 15px;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.value-item p {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.7;
+  color: var(--text-light);
+}
+
+.section-content {
+  max-width: 900px;
+}
+
+.section-content .lead-text {
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.6;
+  margin-bottom: 40px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.section-content .lead-text strong {
+  font-weight: 700;
+}
+
+.section-content p {
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.8;
+  color: var(--text-light);
+  margin-bottom: 40px;
+}
+
+.link-wrapper {
+  display: inline-block;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.link-arrow:hover {
+  gap: 20px;
+  border-bottom-color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .about-preview-section {
+    padding: 120px 0;
+  }
+
+  .values-showcase {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 0;
+  }
+
+  .value-icon {
+    font-size: 48px;
+  }
+}

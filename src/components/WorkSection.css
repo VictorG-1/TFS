@@ -1,0 +1,209 @@
+.work-section {
+  padding: 200px 0;
+  background: #ffffff;
+  position: relative;
+}
+
+.work-header {
+  margin-bottom: 100px;
+  max-width: 1000px;
+}
+
+.behance-portfolio-container {
+  margin-bottom: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.behance-embed-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.behance-embed-wrapper::before {
+  content: '';
+  display: block;
+  padding-top: 78.22%; /* 316/404 = 0.7822 */
+}
+
+.behance-embed-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: none;
+}
+
+@media (max-width: 968px) {
+  .behance-embed-wrapper {
+    padding: 20px;
+  }
+}
+
+.section-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.section-title-work {
+  font-size: clamp(72px, 10vw, 140px);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-top: 30px;
+  letter-spacing: -0.04em;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.work-grid-luxury {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+}
+
+.work-item-luxury {
+  background: var(--secondary);
+  border-radius: 32px;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  position: relative;
+}
+
+.work-item-luxury:hover {
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary);
+  transform: translateY(-15px);
+}
+
+.work-image-luxury {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.01) 100%);
+}
+
+.work-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.work-item-luxury:hover .work-image {
+  transform: scale(1.1);
+}
+
+.work-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.8) 100%);
+  opacity: 0;
+  transition: all 0.6s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  z-index: 2;
+}
+
+.work-item-luxury:hover .work-overlay {
+  opacity: 1;
+}
+
+.work-meta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.work-category,
+.work-year {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.work-content-luxury {
+  padding: 50px;
+}
+
+.work-content-luxury h3 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.work-content-luxury p {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.7;
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+
+.work-link-luxury {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  padding: 12px 24px;
+  border: 2px solid var(--primary);
+  border-radius: 50px;
+  transition: all 0.4s ease;
+}
+
+.work-link-luxury:hover {
+  background: var(--primary);
+  color: var(--secondary);
+  gap: 16px;
+  transform: translateX(5px);
+}
+
+@media (max-width: 968px) {
+  .work-grid-luxury {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .work-image-luxury {
+    height: 400px;
+  }
+
+  .work-content-luxury {
+    padding: 40px 30px;
+  }
+}
