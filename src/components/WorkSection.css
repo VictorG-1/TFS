@@ -194,6 +194,14 @@
 }
 
 @media (max-width: 968px) {
+  .work-section {
+    padding: 120px 0;
+  }
+
+  .work-header {
+    margin-bottom: 60px;
+  }
+
   .work-grid-luxury {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -205,5 +213,32 @@
 
   .work-content-luxury {
     padding: 40px 30px;
+  }
+
+  .behance-embed-wrapper {
+    padding: 15px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 568px) {
+  .work-section {
+    padding: 100px 0;
+  }
+
+  .work-header {
+    margin-bottom: 40px;
+  }
+
+  .work-image-luxury {
+    height: 300px;
+  }
+
+  .work-content-luxury {
+    padding: 30px 20px;
+  }
+
+  .behance-embed-wrapper {
+    padding: 10px;
   }
 }

@@ -1,29 +1,38 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useInView } from 'react-intersection-observer';
+import { preloadImage } from '../utils/imagePreloader';
 
 const ImageWithFallback = ({ src, alt, className, fallback, priority = false, ...props }) => {
-  const [imgSrc, setImgSrc] = useState(priority ? src : null);
+  const [imgSrc, setImgSrc] = useState(src); // Always start with src for immediate loading
   const [hasError, setHasError] = useState(false);
-  const [isLoading, setIsLoading] = useState(!priority);
+  const [isLoading, setIsLoading] = useState(true);
+  const preloadedRef = useRef(false);
   
   // Use Intersection Observer for better lazy loading with earlier trigger
   const { ref, inView } = useInView({
     threshold: 0.01,
     triggerOnce: true,
-    rootMargin: priority ? '0px' : '500px', // Start loading 500px before entering viewport
+    rootMargin: priority ? '0px' : '1000px', // Start loading 1000px before entering viewport
     skip: priority, // Skip lazy loading for priority images
   });
 
+  // Load images immediately - aggressive preloading strategy
   useEffect(() => {
-    // Load image immediately if priority, otherwise wait for intersection
-    if (priority) {
+    if (!preloadedRef.current && src) {
+      // Always set src immediately for faster loading
       setImgSrc(src);
       setIsLoading(true);
-    } else if (inView && !imgSrc) {
-      setImgSrc(src);
-      setIsLoading(true);
+      
+      // Preload with appropriate priority
+      if (priority) {
+        preloadImage(src, { priority: 'high' }).catch(() => {});
+      } else {
+        preloadImage(src, { priority: 'auto' }).catch(() => {});
+      }
+      
+      preloadedRef.current = true;
     }
-  }, [src, inView, priority, imgSrc]);
+  }, [src, priority]);
 
   const handleError = () => {
     if (!hasError && fallback) {
@@ -48,6 +57,7 @@ const ImageWithFallback = ({ src, alt, className, fallback, priority = false, ..
     setIsLoading(false);
   };
 
+  // Always render img tag immediately for better browser optimization
   return (
     <div ref={priority ? null : ref} style={{ position: 'relative', width: '100%', height: '100%' }}>
       {isLoading && imgSrc && (
@@ -61,26 +71,27 @@ const ImageWithFallback = ({ src, alt, className, fallback, priority = false, ..
           backgroundSize: '200% 100%',
           animation: 'loading 1.5s infinite',
           zIndex: 1,
+          pointerEvents: 'none',
         }} />
       )}
-      {imgSrc && (
+      {(imgSrc || src) && (
         <img
-          src={imgSrc}
+          src={imgSrc || src}
           alt={alt}
           className={className}
           onError={handleError}
           onLoad={handleLoad}
           style={{ 
-            display: isLoading ? 'none' : 'block',
             opacity: isLoading ? 0 : 1,
             transition: 'opacity 0.3s ease',
             width: '100%',
             height: '100%',
+            display: 'block',
           }}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={priority ? 'high' : 'auto'}
-          crossOrigin="anonymous"
+          crossOrigin={src && src.startsWith('http') ? 'anonymous' : undefined}
           {...props}
         />
       )}

@@ -29,36 +29,38 @@ const PartnersSection = () => {
   const duplicatedRow2 = [...row2Partners, ...row2Partners];
   const duplicatedRow3 = [...row3Partners, ...row3Partners];
 
-  // Preload first batch of images for better performance
+  // Preload images immediately when component mounts (aggressive preloading)
   useEffect(() => {
-    if (inView) {
-      // Preload first few logos from each row immediately
-      const priorityLogos = [
-        ...row1Partners.slice(0, 3),
-        ...row2Partners.slice(0, 3),
-        ...row3Partners.slice(0, 3)
-      ];
-      
-      priorityLogos.forEach(partner => {
+    // Preload first few logos from each row immediately with high priority
+    const priorityLogos = [
+      ...row1Partners.slice(0, 9),
+      ...row2Partners.slice(0, 9),
+      ...row3Partners.slice(0, 9)
+    ].map(p => p.logo);
+    
+    // Preload priority logos immediately
+    priorityLogos.forEach((logo, index) => {
+      const img = new Image();
+      img.fetchPriority = index < 9 ? 'high' : 'auto';
+      img.loading = index < 9 ? 'eager' : 'lazy';
+      img.src = logo;
+    });
+
+    // Load remaining logos progressively
+    const remainingLogos = [
+      ...row1Partners.slice(9),
+      ...row2Partners.slice(9),
+      ...row3Partners.slice(9)
+    ];
+
+    remainingLogos.forEach((partner, index) => {
+      setTimeout(() => {
         const img = new Image();
+        img.loading = 'lazy';
         img.src = partner.logo;
-      });
-
-      // Load remaining logos progressively with delay
-      const remainingLogos = [
-        ...row1Partners.slice(3),
-        ...row2Partners.slice(3),
-        ...row3Partners.slice(3)
-      ];
-
-      remainingLogos.forEach((partner, index) => {
-        setTimeout(() => {
-          const img = new Image();
-          img.src = partner.logo;
-        }, index * 50); // Stagger loading by 50ms
-      });
-    }
-  }, [inView]);
+      }, index * 20);
+    });
+  }, []);
 
   const placeholderSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='80'%3E%3Crect width='150' height='80' fill='%23f0f0f0'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-size='12' fill='%23999'%3ELogo%3C/text%3E%3C/svg%3E";
 

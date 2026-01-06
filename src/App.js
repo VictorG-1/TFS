@@ -12,13 +12,17 @@ import Contact from './pages/Contact';
 import News from './pages/News';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
+import { preloadRouteImages } from './utils/imagePreloader';
 import './App.css';
 
-// Component to handle hash navigation
+// Component to handle hash navigation and preload images
 const ScrollToHash = () => {
   const location = useLocation();
 
   useEffect(() => {
+    // Preload images for current route
+    preloadRouteImages(location.pathname);
+    
     if (location.hash) {
       const element = document.querySelector(location.hash);
       if (element) {

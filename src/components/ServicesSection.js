@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import ImageWithFallback from './ImageWithFallback';
 import { Orbs, CornerAccents } from './DecorativeElements';
+import { preloadImages } from '../utils/imagePreloader';
 import './ServicesSection.css';
 
 const ServicesSection = () => {
@@ -95,6 +96,15 @@ const ServicesSection = () => {
       icon: '🤖',
     },
   ];
+
+  // Preload service images immediately when component mounts
+  useEffect(() => {
+    const serviceImages = services.map(service => service.image);
+    preloadImages(serviceImages.slice(0, 4), {
+      priority: 'high',
+      stagger: false
+    }).catch(() => {});
+  }, []);
 
   const placeholderImage = (icon) => {
     const svg = encodeURIComponent(`

@@ -20,6 +20,15 @@
     <!-- Preload critical images -->
     <link rel="preload" href="%PUBLIC_URL%/assets/img/logo.png" as="image" fetchpriority="high">
     
+    <!-- Preload first few critical service images -->
+    <link rel="preload" href="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop&q=80" as="image" crossorigin="anonymous">
+    <link rel="preload" href="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=800&fit=crop&q=80" as="image" crossorigin="anonymous">
+    
+    <!-- Preconnect to external image sources for faster loading -->
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    <link rel="preconnect" href="https://media.istockphoto.com" crossorigin>
+    <link rel="preconnect" href="https://t4.ftcdn.net" crossorigin>
+    
     <!-- DNS Prefetch for external image sources -->
     <link rel="dns-prefetch" href="https://images.unsplash.com">
     <link rel="dns-prefetch" href="https://media.istockphoto.com">

@@ -3,25 +3,15 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import ImageWithFallback from '../components/ImageWithFallback';
 import { Orbs, CornerAccents } from '../components/DecorativeElements';
+import { preloadImages } from '../utils/imagePreloader';
 import './Services.css';
 
 const Services = () => {
   const [ref, inView] = useInView({
     threshold: 0.01,
     triggerOnce: true,
-    rootMargin: '400px', // Start loading 400px before entering viewport
+    rootMargin: '600px', // Start loading 600px before entering viewport
   });
-
-  // Preload first few service images immediately when component mounts
-  useEffect(() => {
-    const priorityImages = services.slice(0, 4).map(service => service.image);
-    priorityImages.forEach((src, index) => {
-      const img = new Image();
-      img.fetchPriority = 'high';
-      img.loading = 'eager';
-      img.src = src;
-    });
-  }, []);
 
   const services = [
     {
@@ -176,6 +166,15 @@ const Services = () => {
           ]
     },
   ];
+
+  // Preload first few service images immediately when component mounts
+  useEffect(() => {
+    const priorityImages = services.slice(0, 8).map(service => service.image);
+    preloadImages(priorityImages, {
+      priority: 'high',
+      stagger: false
+    }).catch(() => {});
+  }, []);
 
   const placeholderImage = (icon) => {
     const svg = encodeURIComponent(`

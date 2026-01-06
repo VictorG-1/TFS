@@ -225,6 +225,20 @@
   left: 5%;
 }
 
+@media (max-width: 968px) {
+  .hero-section {
+    padding: 130px 0 80px;
+  }
+
+  .hero-container {
+    padding: 0 30px;
+  }
+
+  .hero-stats {
+    gap: 60px;
+  }
+}
+
 @media (max-width: 768px) {
   .hero-section {
     padding: 120px 0 60px;
@@ -236,19 +250,81 @@
 
   .hero-buttons {
     flex-direction: column;
+    gap: 16px;
   }
 
   .btn-primary,
   .btn-secondary {
     width: 100%;
     justify-content: center;
+    padding: 16px 36px;
+    font-size: 16px;
   }
 
   .hero-stats {
-    gap: 50px;
+    gap: 40px;
+    padding-top: 40px;
+  }
+
+  .stat-number {
+    font-size: 48px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    letter-spacing: 2px;
   }
 
   .animated-text-wrapper {
-    gap: 60px;
+    gap: 50px;
+  }
+
+  .hero-animated-text {
+    margin-top: 80px;
+    padding: 30px 0;
+  }
+}
+
+@media (max-width: 568px) {
+  .hero-section {
+    padding: 100px 0 50px;
+  }
+
+  .hero-container {
+    padding: 0 15px;
+  }
+
+  .hero-intro-text {
+    font-size: 14px;
+    margin-bottom: 20px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    margin-bottom: 40px;
+  }
+
+  .hero-stats {
+    gap: 30px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stat-number {
+    font-size: 40px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+
+  .hero-animated-text {
+    margin-top: 60px;
+    padding: 20px 0;
+  }
+
+  .animated-text-wrapper {
+    gap: 40px;
   }
 }

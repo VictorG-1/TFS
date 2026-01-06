@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ExternalLink, Calendar } from 'lucide-react';
 import { GridPattern, GradientBlob } from '../components/DecorativeElements';
 import ImageWithFallback from '../components/ImageWithFallback';
+import { preloadImages } from '../utils/imagePreloader';
 import './News.css';
 
 const News = () => {
@@ -11,7 +12,6 @@ const News = () => {
     threshold: 0.1,
     triggerOnce: true,
   });
-  
 
   const posts = [
     {
@@ -118,6 +118,27 @@ const News = () => {
 
   const categories = ["All", "Trade Mission", "Diplomatic Engagement", "Speaking Engagement", "CSR", "Education", "Cybersecurity", "Social Impact"];
 
+  // Preload first 5 news images immediately (aggressive preloading)
+  useEffect(() => {
+    const priorityImages = posts.slice(0, 5).map(post => post.image);
+    // Load first 3 immediately, then stagger the rest
+    priorityImages.slice(0, 3).forEach(src => {
+      const img = new Image();
+      img.fetchPriority = 'high';
+      img.loading = 'eager';
+      img.src = src;
+    });
+    
+    // Load remaining 2 with slight delay
+    priorityImages.slice(3).forEach((src, index) => {
+      setTimeout(() => {
+        const img = new Image();
+        img.fetchPriority = 'high';
+        img.loading = 'eager';
+        img.src = src;
+      }, (index + 1) * 100);
+    });
+  }, []);
 
   return (
     <div className="news-page">

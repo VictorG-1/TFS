@@ -180,16 +180,20 @@
 }
 
 @media (max-width: 968px) {
+  .services-section {
+    padding: 120px 0;
+  }
+
   .service-item-luxury {
     grid-template-columns: 1fr;
     gap: 30px;
-    padding: 60px 0;
+    padding: 50px 0;
   }
 
   .service-number-luxury {
     font-size: 80px;
     position: absolute;
-    top: 60px;
+    top: 50px;
     right: 0;
     opacity: 0.05;
   }
@@ -212,5 +216,32 @@
     opacity: 1;
     transform: translateX(0);
     margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 568px) {
+  .services-section {
+    padding: 100px 0;
+  }
+
+  .service-item-luxury {
+    padding: 40px 0;
+  }
+
+  .service-number-luxury {
+    font-size: 60px;
+    top: 40px;
+  }
+
+  .service-image-wrapper {
+    height: 200px;
+  }
+
+  .service-title-luxury {
+    font-size: 28px;
+  }
+
+  .service-description-luxury {
+    font-size: 16px;
   }
 }

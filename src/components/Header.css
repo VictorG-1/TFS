@@ -34,22 +34,8 @@
   padding: 0;
 }
 
-.logo::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border: 1px solid var(--primary);
-  border-radius: 4px;
-  opacity: 0.3;
-  z-index: -1;
-}
-
 .logo:hover {
   opacity: 0.8;
-}
-
-.logo:hover::before {
-  opacity: 0.5;
 }
 
 .logo img {
@@ -179,6 +165,26 @@
   }
 
   .header-container {
-    padding: 20px;
+    padding: 15px 20px;
+  }
+
+  .logo img {
+    height: 40px;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 568px) {
+  .header-container {
+    padding: 12px 15px;
+  }
+
+  .logo img {
+    height: 35px;
+    max-width: 180px;
+  }
+
+  .nav-mobile {
+    padding: 15px 20px;
   }
 }
